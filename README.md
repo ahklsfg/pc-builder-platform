@@ -1,73 +1,49 @@
-# Welcome to your Lovable project
+# PC Builder Platform
 
-## Project info
+> A web app for planning a balanced PC build: pick a CPU, GPU, RAM and motherboard, see the **bottleneck** between them in real time, get smart upgrade/downgrade alternatives, and save your builds to an account.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-38BDF8?logo=tailwindcss&logoColor=white)
 
-## How can I edit this code?
+> **Team project.** This is the frontend. The API and bottleneck logic live in [pc-builder-backend](https://github.com/ahklsfg/pc-builder-backend).
 
-There are several ways of editing your application.
+Mismatched parts waste money: a top-tier GPU held back by a weak CPU, or fast RAM a board can't run. PC Builder scores each component, finds the weakest link, and shows how balanced the build is before you buy — then lets you save and compare builds once you sign in.
 
-**Use Lovable**
+## Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **Live bottleneck gauge** — scores the selected CPU, GPU and RAM and shows the imbalance and its likely culprit as you change parts.
+- **Compatibility-aware selection** — filters motherboards by CPU socket and RAM by memory type, so an incompatible combination can't be built.
+- **Smart alternatives** — suggests a better-matched part when one component is holding the build back.
+- **Saved builds** — sign in to save, revisit and delete builds; tokens are kept client-side and sent as a bearer header.
+- **Polished UI** — a particle-field hero, animated gauges and a full shadcn/ui component set, styled with Tailwind.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech stack
 
-**Use your preferred IDE**
+Vite · React 18 · TypeScript · shadcn/ui (Radix) · Tailwind CSS · TanStack Query · React Router · Vitest. The app talks to the Express/MongoDB backend over REST (`src/lib/api.ts`).
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Getting started
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev        # Vite dev server with hot reload
+npm run test       # Vitest unit tests
+npm run build      # production build
 ```
 
-**Edit a file directly in GitHub**
+The backend base URL is set in [`src/lib/api.ts`](src/lib/api.ts); point it at a local or deployed instance of [pc-builder-backend](https://github.com/ahklsfg/pc-builder-backend).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project structure
 
-**Use GitHub Codespaces**
+```
+src/
+  components/      UI: BottleneckGauge, ComponentSelector, SavedBuilds, SmartAlternatives, HeroSection …
+  components/ui/   shadcn/ui primitives
+  lib/             api.ts (REST client), pc-data.ts (types), utils.ts
+  pages/           routed views
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## License
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+[MIT](LICENSE).
